@@ -1,0 +1,6 @@
+node_modules
+dist
+.env*
+*.log
+/VIBHA-2027-Website-Screenshots.pdf
+/pill.png

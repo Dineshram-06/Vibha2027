@@ -1,0 +1,43 @@
+/* Colours, fonts and spacing used across the site. */
+:root {
+  --paper: #f4efe3;
+  --paper-dark: #efe6d4;
+  --paper-button: #e7dcc6;
+  --peach: #fbe9db;
+  --peach-dark: #f6d9c3;
+  --ink: #16264a;
+  --card: #0f1a33;
+  --accent: #f26a21;
+  --yellow: #f4b324;
+  --text: #5c5649;
+  --text-muted: #9a9281;
+  --text-on-ink: #e9e4d6;
+
+  --font-body: Inter, Arial, sans-serif;
+  --font-display: 'Montserrat', Inter, Arial, sans-serif;
+
+  --ease: cubic-bezier(0.18, 0.75, 0.2, 1);
+  --header-height: 88px;
+  --gutter: clamp(22px, 6vw, 110px);
+}
+
+@media (max-width: 980px) {
+  :root {
+    --header-height: 74px;
+  }
+}
+@media (max-width: 730px) {
+  :root {
+    --header-height: 72px;
+  }
+}
+@media (max-width: 490px) {
+  :root {
+    --gutter: clamp(16px, 5vw, 22px);
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  :root {
+    --header-height: 62px;
+  }
+}

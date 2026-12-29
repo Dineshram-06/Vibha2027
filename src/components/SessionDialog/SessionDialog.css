@@ -1,0 +1,95 @@
+.session-dialog {
+  width: min(440px, 92vw);
+  max-height: 90dvh;
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.session-dialog[open] {
+  animation: rise-in 0.4s var(--ease) both;
+}
+.session-dialog::backdrop {
+  background: #12172966;
+  backdrop-filter: blur(9px);
+}
+.dialog-photo {
+  height: min(33vh, 300px);
+  overflow: hidden;
+}
+.dialog-copy {
+  padding: 30px;
+}
+.dialog-copy h2 {
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 800;
+}
+.dialog-copy p {
+  margin: 13px 0 24px;
+  font-size: 1.04rem;
+}
+.dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 0.9rem;
+}
+/* Phone: a sheet that slides up from the bottom, within reach of the thumb */
+@media (max-width: 730px) {
+  .session-dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+  }
+  .session-dialog[open] {
+    animation: sheet-up 0.5s var(--ease) both;
+  }
+  .session-dialog::backdrop {
+    animation: backdrop-in 0.3s ease both;
+  }
+  .dialog-photo .art {
+    animation: sheet-photo 0.9s var(--ease) both;
+  }
+  .dialog-copy {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  .dialog-copy > * {
+    animation: rise-in 0.5s 0.12s var(--ease) both;
+  }
+  .dialog-copy > :nth-child(2) {
+    animation-delay: 0.19s;
+  }
+  .dialog-copy > :nth-child(3) {
+    animation-delay: 0.26s;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-photo {
+  from {
+    transform: scale(1.15);
+  }
+}
+@media (max-width: 380px) {
+  .dialog-copy {
+    padding: 24px;
+  }
+}

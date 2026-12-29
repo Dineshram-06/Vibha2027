@@ -1,0 +1,52 @@
+.hero-facts {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-facts {
+    display: grid;
+    grid-template-columns: auto auto;
+    margin-top: clamp(10px, 3vh, 34px);
+  }
+  .hero-facts ul {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2.4vh, 24px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The thin orange line */
+  .hero-facts ul + ul {
+    margin-left: clamp(22px, 2.4vw, 38px);
+    padding-left: clamp(22px, 2.4vw, 38px);
+    border-left: 2px solid var(--accent);
+  }
+  .hero-facts li {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+  /* Orange bullet */
+  .hero-facts li::before {
+    content: '';
+    flex: none;
+    width: 0.4em;
+    height: 0.4em;
+    margin-right: 0.55em;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hero-facts b {
+    margin-right: 0.4em;
+    color: var(--accent);
+    font-size: 1.06em;
+    font-weight: 900;
+  }
+}

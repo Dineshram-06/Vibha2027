@@ -1,0 +1,170 @@
+/* The section is made taller by pinnedScroll.js, and the stage sticks inside it */
+.agenda {
+  scroll-margin-top: calc(-1 * var(--header-height)); /* menu links land on the held screen */
+  margin-bottom: clamp(36px, 5vw, 80px);
+}
+.agenda-stage {
+  position: sticky;
+  top: 0;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+  padding: calc(var(--header-height) + 28px) 0 28px;
+}
+
+/* ---------- Left: heading, day buttons, date, download ---------- */
+.agenda-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+}
+.agenda-intro > * {
+  flex: none;
+}
+.agenda-intro .tab-list {
+  margin: 24px 0 20px;
+}
+.agenda-intro .tab-list button {
+  padding-inline: 28px;
+}
+.agenda-day {
+  animation: rise-in 0.44s var(--ease) both;
+}
+.agenda-day p {
+  margin-top: 6px;
+}
+.agenda-download {
+  gap: 0.65rem;
+  margin-top: 20px;
+}
+.agenda-download svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Right: the moving list ---------- */
+.agenda-viewport {
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 var(--fade-top, 0px) calc(100% - var(--fade-bottom, 0px)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    transparent,
+    #000 var(--fade-top, 0px) calc(100% - var(--fade-bottom, 0px)),
+    transparent
+  );
+}
+.agenda-viewport > div {
+  will-change: transform;
+}
+.agenda-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agenda-list li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(22, 38, 74, 0.18);
+}
+.agenda-list li:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+.agenda-list p {
+  margin: 0;
+}
+.agenda-list h3 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.25;
+}
+.agenda-list .agenda-time {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.agenda-time b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+.agenda-list .agenda-type {
+  color: #c2470a; /* the darker orange of the PDF, easy to read at this size */
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.agenda-list .agenda-venue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.agenda-venue svg {
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+@media (max-width: 980px) {
+  .agenda-list li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .agenda-time b {
+    display: inline;
+  }
+}
+@media (max-width: 730px) {
+  .agenda-stage {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 22px;
+    padding: calc(var(--header-height) + 20px) 0 16px;
+  }
+  .agenda-intro .section-title::after {
+    margin-top: 12px;
+  }
+  .agenda-intro .tab-list {
+    margin: 16px 0 14px;
+  }
+  .agenda-day p {
+    margin-top: 2px;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .agenda-download {
+    min-height: 46px;
+    margin-top: 14px;
+  }
+  .agenda-list li {
+    padding: 20px 0;
+  }
+}
+/* Too short to hold still, such as a phone on its side: scroll as normal.
+   pinnedScroll.js uses the same limit. */
+@media (max-height: 599px) {
+  .agenda-stage {
+    position: relative;
+    height: auto;
+  }
+  .agenda-viewport {
+    height: auto;
+  }
+}

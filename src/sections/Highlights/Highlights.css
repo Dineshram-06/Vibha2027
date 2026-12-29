@@ -1,0 +1,102 @@
+.showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9%;
+  margin-top: 58px;
+}
+.showcase > * {
+  min-width: 0;
+}
+
+/* ---------- Photo ---------- */
+.highlight-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.05;
+  border-radius: 22px;
+  background: var(--accent);
+}
+.highlight-photo .art {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.64s var(--ease),
+    opacity 0.42s ease;
+}
+.highlight-photo .is-entering {
+  opacity: 0;
+  transform: rotate(12deg) translateY(28px) scale(0.88);
+}
+.highlight-photo .is-leaving {
+  opacity: 0;
+  transform: rotate(-12deg) translateY(-24px) scale(0.93);
+}
+
+/* ---------- Session list ---------- */
+.highlights {
+  overflow-anchor: none; /* Highlights.jsx keeps the tapped title in place */
+}
+.session-photo {
+  display: none;
+}
+.session-list button {
+  display: block;
+  padding: 0.43em 0;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.47rem, 2.25vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.33;
+  letter-spacing: -0.056em;
+  text-align: left;
+  transition: color 0.28s;
+}
+.session-list button:hover,
+.session-list button[aria-expanded='true'] {
+  color: var(--ink);
+}
+.session-list p {
+  max-width: 39ch;
+  margin-bottom: 1rem;
+  animation: rise-in 0.42s var(--ease);
+}
+
+@media (max-width: 1023px) {
+  .showcase-photo {
+    display: none;
+  }
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The photo unrolls under the tapped title while it settles into place */
+  .session-photo {
+    display: block;
+    overflow: hidden;
+    margin: 4px 0 16px;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    animation: photo-unroll 0.6s var(--ease) both;
+  }
+  .session-photo .art {
+    animation: photo-settle 0.9s var(--ease) both;
+  }
+}
+@media (max-width: 730px) {
+  .showcase {
+    margin-top: 30px;
+  }
+}
+@keyframes photo-unroll {
+  from {
+    clip-path: inset(0 0 100% 0 round 18px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.18);
+  }
+}

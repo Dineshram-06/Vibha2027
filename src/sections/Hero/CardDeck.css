@@ -1,0 +1,153 @@
+/* Positions come from src/animations. These are the cards' looks and sizes. */
+.card-deck {
+  isolation: isolate;
+}
+.session-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  background: var(--card);
+  text-align: left;
+  outline-offset: 8px;
+  will-change: transform, opacity;
+}
+.session-card .art {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.018em;
+}
+.card-date {
+  display: none;
+}
+
+/* ---------- Laptop: curve ---------- */
+@media (min-width: 1024px) {
+  .card-deck {
+    --card-width: clamp(104px, 9.9vw, 162px);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .card-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .session-card {
+    top: 50%;
+    left: 50%;
+    width: var(--card-width);
+    aspect-ratio: 1 / 1.18;
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow:
+      0 20px 40px -16px rgba(15, 26, 51, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+  .session-card .art {
+    border-radius: 10px;
+  }
+  .card-title {
+    max-width: 100%;
+    padding: 2px 2px 8px;
+    overflow: hidden;
+    font-size: clamp(0.5rem, 0.71vw, 0.73rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-overflow: ellipsis;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .card-deck {
+    --card-width: 114px;
+  }
+  .session-card {
+    padding: 8px;
+  }
+}
+
+/* ---------- Phone and tablet: stack ---------- */
+@media (max-width: 1023px) {
+  /* The height is the scroll distance for peeling the cards. The card and
+     stack sizes are set in Hero.css, next to the countdown's position. */
+  .card-deck {
+    position: relative;
+    width: min(86%, 400px);
+    height: 265svh;
+    margin: 0 auto;
+  }
+  .card-stage {
+    position: sticky;
+    top: 0;
+    height: calc(var(--actions-top) + 170px); /* cards plus countdown and buttons */
+  }
+  .session-card {
+    top: calc(var(--card-top) + 14px * var(--index));
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: var(--card-height);
+    padding: 16px 16px 18px;
+    border-radius: 26px;
+    box-shadow:
+      0 22px 44px -16px rgba(15, 26, 51, 0.62),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+    transform-origin: top center;
+    will-change: transform, opacity, filter;
+  }
+  .session-card .art {
+    border-radius: 16px;
+  }
+  .card-title {
+    padding: 2px 70px 12px 2px;
+    font-size: clamp(0.72rem, 3.7vw, 1.4rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .card-date {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 1023px) and (max-height: 560px) {
+  .card-stage {
+    height: calc(var(--card-top) + var(--stack-height));
+  }
+}
+/* Reduced motion: a plain list of cards */
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .card-deck,
+  .card-stage {
+    position: static;
+    height: auto;
+  }
+  .session-card {
+    position: relative;
+    top: auto;
+    margin: 0 auto 18px;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}

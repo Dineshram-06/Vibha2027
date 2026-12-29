@@ -1,0 +1,43 @@
+:where(.has-decor) {
+  position: relative; /* zero weight, so the sticky hero stage keeps its own */
+  isolation: isolate;
+}
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden; /* never over the next section */
+  opacity: 0.45; /* lower is fainter, 1 is solid */
+  pointer-events: none;
+}
+/* The full width of the page */
+.decor.is-wide {
+  right: auto;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+}
+.decor svg {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  overflow: visible;
+  will-change: transform;
+}
+.decor-flame {
+  transform-origin: 0 26px;
+  animation: decor-flame 0.35s ease-in-out infinite alternate;
+}
+@keyframes decor-flame {
+  to {
+    transform: scaleY(0.6);
+  }
+}
+@media (max-width: 1023px) {
+  .decor svg {
+    width: calc(var(--size) * 0.55);
+    height: calc(var(--size) * 0.55);
+    margin: calc(var(--size) * -0.275) 0 0 calc(var(--size) * -0.275);
+  }
+}

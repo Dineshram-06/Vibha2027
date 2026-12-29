@@ -1,0 +1,141 @@
+.registration {
+  background: var(--paper-dark);
+}
+.registration .tab-list {
+  margin: 0 auto 20px; /* centred over the details card */
+}
+.registration .tab-list button {
+  padding-inline: clamp(10px, 1.25vw, 19px);
+}
+/* Not enough room for five tabs beside the heading */
+@media (max-width: 1023px) {
+  .registration .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+/* Phone: all five in one full-width row, with the spare room shared equally */
+@media (max-width: 730px) {
+  .registration .tab-list {
+    width: 100%;
+    font-size: clamp(0.66rem, 3.45vw, 0.946rem);
+  }
+  .registration .tab-list button {
+    flex: 1 1 auto;
+    padding-inline: 0;
+  }
+}
+.registration-panels .tab-panel {
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 22px;
+  background: var(--paper);
+}
+.registration-panels .registration-date {
+  width: fit-content;
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--peach-dark);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.registration-date span:last-child:not(.visually-hidden)::before {
+  content: '·';
+  margin: 0 7px;
+}
+.registration-panels h4 {
+  margin: 26px 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.registration-benefits {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  list-style: none;
+}
+.registration-benefits li {
+  position: relative;
+  padding-left: 30px;
+  animation: rise-in 0.5s var(--ease) both;
+}
+.registration-benefits li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.registration-benefits li:nth-child(2) {
+  animation-delay: 0.17s;
+}
+.registration-benefits li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.registration-benefits li:nth-child(4) {
+  animation-delay: 0.31s;
+}
+/* Tick */
+.registration-benefits li::before {
+  content: '';
+  position: absolute;
+  top: 0.28em;
+  left: 5px;
+  width: 7px;
+  height: 13px;
+  border: solid var(--accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+
+/* ---------- Sessions from the agenda ---------- */
+.registration-programme {
+  margin: 0 0 28px;
+}
+.registration-programme > div {
+  display: grid;
+  grid-template-columns: 162px 1fr;
+  gap: 4px 18px;
+  padding: 11px 0;
+  border-top: 1px solid var(--paper-button);
+  animation: rise-in 0.5s 0.15s var(--ease) both;
+}
+.registration-programme dt {
+  color: #c04a0c;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.registration-programme dd {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.45;
+}
+.registration-programme b {
+  display: block;
+  color: var(--ink);
+}
+.registration-programme small {
+  display: block;
+  margin-top: 4px;
+  color: #766f5f;
+  font-size: 0.9rem;
+}
+@media (max-width: 490px) {
+  .registration-programme > div {
+    grid-template-columns: 1fr;
+  }
+  .registration-panels .button {
+    width: 100%;
+  }
+}
+/* Date and hours on one line */
+@media (max-width: 490px) {
+  .registration-panels .registration-date {
+    padding-inline: 12px;
+    font-size: clamp(0.66rem, 3.1vw, 0.9rem);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,46 @@
+/* ---------- One picture in front, the page blurred behind it ---------- */
+.picture-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: none;
+}
+.picture-view[open] {
+  display: grid;
+  place-items: center;
+}
+.picture-view::backdrop {
+  background: none;
+}
+.picture-blur {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 26, 51, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.picture-view img {
+  position: relative;
+  width: auto;
+  max-width: 90vw;
+  max-height: 88svh;
+  border-radius: 18px;
+  box-shadow: 0 34px 80px -20px rgba(8, 14, 32, 0.7);
+}
+.picture-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fff;
+}

@@ -1,0 +1,53 @@
+.posters {
+  padding: clamp(28px, 4vw, 56px) 0 clamp(20px, 3vw, 40px);
+}
+.poster-row {
+  overflow: hidden;
+  padding: 16px 0 34px; /* room for the shadows */
+  touch-action: pan-y; /* sideways swipes move the row, up and down scroll the page */
+  cursor: grab;
+  user-select: none;
+}
+.poster-row:active {
+  cursor: grabbing;
+}
+.poster-row:focus-visible {
+  outline-offset: -4px;
+}
+.poster-track,
+.poster-set {
+  display: flex;
+  width: max-content;
+}
+.poster-track {
+  will-change: transform;
+}
+/* The gap is part of each poster, so every copy has exactly the same width */
+.poster {
+  flex: none;
+  outline: none;
+  cursor: pointer;
+  width: clamp(270px, 24vw, 360px);
+  padding: 0 clamp(9px, 1vw, 15px);
+}
+.poster img {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 16px 30px -14px rgba(15, 26, 51, 0.42);
+  transition: transform 0.45s var(--ease);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .poster:hover img {
+    transform: translateY(-8px);
+  }
+}
+@media (max-width: 730px) {
+  .poster {
+    width: min(80vw, 340px);
+    padding: 0 8px;
+  }
+  .poster img {
+    border-radius: 14px;
+  }
+}
